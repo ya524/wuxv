@@ -1,0 +1,481 @@
+<html>
+ <head>
+  <title>
+   Mobile Interface Slider
+  </title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .iphone-frame {
+      width: 375px;
+      height: 812px;
+      background: #fff;
+      border-radius: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .status-bar {
+      width: 100%;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-sizing: border-box;
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .status-bar .left {
+      display: flex;
+      align-items: center;
+    }
+    .status-bar .left i {
+      font-size: 18px;
+      color: #333;
+    }
+    .status-bar .title {
+      font-size: 16px;
+      color: #333;
+      font-weight: 500;
+    }
+    .main-content {
+      width: 100%;
+      height: calc(100% - 44px);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+    .slide-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide-1 .slide-content {
+      justify-content: flex-start;
+      padding-top: 60px;
+    }
+    .slide-2 .slide-content {
+      justify-content: center;
+    }
+    .slide-3 .slide-content {
+      justify-content: center;
+    }
+    .slide-4 .slide-content {
+      justify-content: center;
+    }
+    .icon-container {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 30px;
+      background: #f5f5f5;
+    }
+    .icon-container i {
+      font-size: 32px;
+      color: #666;
+    }
+    .message-box {
+      width: 90%;
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      color: #333;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    .message {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 16px;
+      color: #333;
+      width: 80%;
+    }
+    .confirm-button {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 10px 0;
+      width: 120px;
+      text-align: center;
+      color: #0066cc;
+      cursor: pointer;
+      font-size: 15px;
+      background-color: #fff;
+      transition: background-color 0.3s;
+    }
+    .confirm-button:hover {
+      background-color: #f0f8ff;
+    }
+    .chat-container {
+      width: 90%;
+      height: 70%;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .chat-message {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .chat-message p {
+      margin: 0 0 5px 0;
+      font-size: 15px;
+    }
+    .chat-response {
+      width: 80%;
+      height: 40px;
+      border: 1px dashed #99ccff;
+      border-radius: 20px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+    }
+    .analyzing {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+    .wardrobe-container {
+      width: 100%;
+      height: 70%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .wardrobe-image {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .wardrobe-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .nav-buttons {
+      position: absolute;
+      width: 100%;
+      top: 50%;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 15px;
+      box-sizing: border-box;
+      z-index: 10;
+      transform: translateY(-50%);
+    }
+    .nav-button {
+      width: 36px;
+      height: 36px;
+      background-color: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: background 0.2s;
+    }
+    .nav-button i {
+      color: #666;
+      font-size: 18px;
+    }
+    .dots-container {
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #ddd;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .dot.active {
+      background-color: #0066cc;
+    }
+    .progress-bar {
+      width: 120px;
+      height: 4px;
+      background-color: #eee;
+      border-radius: 2px;
+      margin: 20px auto;
+      overflow: hidden;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      width: 30%;
+      background-color: #0066cc;
+      border-radius: 2px;
+    }
+    .home-icon {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #0066cc;
+      font-size: 16px;
+    }
+  </style>
+ </head>
+ <body>
+  <div class="iphone-frame">
+   <div class="status-bar">
+    <div class="left" onclick="window.location.href='index (3)(1).html'">
+     <i class="fas fa-chevron-left">
+     </i>
+    </div>
+    <div class="title" id="slide-title">
+     主题板
+    </div>
+    <div class="right">
+    </div>
+   </div>
+   <div class="main-content">
+    <div class="slide-container">
+     <div class="slide slide-1" id="slide1">
+      <div class="home-icon">
+       <i class="fas fa-home">
+       </i>
+      </div>
+      <div class="slide-content">
+       <div class="message-box">
+        <div>
+         [建议]
+        </div>
+        <p>
+         这件针织衫软糯的质感，依然能勾勒出你温柔的气质。
+        </p>
+        <p>
+         记得上次穿它去喝下午茶时，阳光洒在米白色纹理上，你笑着拍了好几张照片。
+        </p>
+        <p>
+         它就像个懂你的老朋友，总能贴合地配合你的心情。
+        </p>
+        <p>
+         让它继续在衣橱里发光吧。
+        </p>
+       </div>
+       <div class="confirm-button" onclick="window.location.href='index (2)(1).html'">
+        确认
+       </div>
+      </div>
+     </div>
+     <div class="slide slide-2" id="slide2">
+      <div class="slide-content">
+       <div class="icon-container">
+        <i class="fas fa-camera">
+        </i>
+       </div>
+       <div class="message">
+        一键录入
+       </div>
+       <div class="confirm-button">
+        确认
+       </div>
+      </div>
+     </div>
+     <div class="slide slide-3" id="slide3">
+      <div class="slide-content">
+       <div class="chat-container">
+        <div class="chat-message">
+         <p>
+          "爱上它时，你的自信值打几分？"
+         </p>
+         <div class="chat-response">
+         </div>
+        </div>
+        <div class="chat-message">
+         <p>
+          "它上一次出场是什么时候？"
+         </p>
+         <div class="chat-response">
+         </div>
+        </div>
+        <div class="chat-message">
+         <p>
+          "如果现在在商店里看到它，你还会花钱买吗？"
+         </p>
+         <div class="chat-response">
+         </div>
+        </div>
+       </div>
+       <div class="progress-bar">
+        <div class="progress-bar-inner">
+        </div>
+       </div>
+       <div class="analyzing">
+        analyzing......
+       </div>
+      </div>
+     </div>
+     <div class="slide slide-4" id="slide4">
+      <div class="slide-content">
+       <div class="wardrobe-container">
+        <div class="wardrobe-image">
+         <img alt="" height="400" src="https://bpic.588ku.com/element_origin_min_pic/24/01/23/41a42bbbd1a39df6f0658100b5d59fda.jpg" width="400"/>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="nav-buttons">
+     <div class="nav-button" onclick="prevSlide()">
+      <i class="fas fa-chevron-left">
+      </i>
+     </div>
+     <div class="nav-button" onclick="nextSlide()">
+      <i class="fas fa-chevron-right">
+      </i>
+     </div>
+    </div>
+    <div class="dots-container">
+     <div class="dot active" onclick="goToSlide(0)">
+     </div>
+     <div class="dot" onclick="goToSlide(1)">
+     </div>
+     <div class="dot" onclick="goToSlide(2)">
+     </div>
+     <div class="dot" onclick="goToSlide(3)">
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+   let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const totalSlides = slides.length;
+    const slideTitle = document.getElementById('slide-title');
+    
+    const titles = [
+      "建议",
+      "拍照",
+      "问答",
+      "我的衣柜"
+    ];
+
+    // Initialize the first slide as active
+    updateSlider();
+
+    function updateSlider() {
+      // Hide all slides
+      slides.forEach(slide => {
+        slide.classList.remove('active');
+      });
+      
+      // Show current slide
+      slides[currentSlide].classList.add('active');
+      
+      // Update title
+      slideTitle.textContent = titles[currentSlide];
+      
+      // Update dots
+      dots.forEach((dot, index) => {
+        dot.classList.remove('active');
+        if (index === currentSlide) {
+          dot.classList.add('active');
+        }
+      });
+    }
+    
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlider();
+      } else {
+        // Loop back to the first slide
+        currentSlide = 0;
+        updateSlider();
+      }
+    }
+    
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlider();
+      } else {
+        // Loop to the last slide
+        currentSlide = totalSlides - 1;
+        updateSlider();
+      }
+    }
+    
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+    }
+    
+    // Touch events for mobile swiping
+    let startX;
+    let endX;
+    const sliderContainer = document.querySelector('.slide-container');
+    
+    sliderContainer.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+    });
+    
+    sliderContainer.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].clientX;
+      handleSwipe();
+    });
+    
+    function handleSwipe() {
+      const diff = startX - endX;
+      if (diff > 50) { // Swipe left
+        nextSlide();
+      } else if (diff < -50) { // Swipe right
+        prevSlide();
+      }
+    }
+  </script>
+ </body>
+</html>
